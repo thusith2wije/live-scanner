@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Number Scanner</title>
+<meta name="description" content="Point your camera at a number and tap it to copy it.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffd60a'/><path d='M12 11l5-3v16' fill='none' stroke='%23111' stroke-width='4'/></svg>">
+<style>
+:root { color-scheme: dark; --mark: #ffd60a; --ink: #111; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; overflow: hidden; background: #111; color: #fff; font: 17px/1.45 system-ui, sans-serif; }
+button { font: inherit; font-weight: 600; min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: #333; color: #fff; cursor: pointer; }
+button[aria-pressed=true], .main { background: var(--mark); color: var(--ink); }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+#start { height: 100%; padding: 24px; display: grid; place-content: center; justify-items: center; gap: 20px; text-align: center; }
+#start h1 { margin: 0; font-size: 34px; line-height: 1.1; }
+#start p { margin: 0; max-width: 34ch; }
+#start .small { font-size: 15px; color: #c4c4c4; }
+#message { color: #ffb4a8; }
+.meter { padding: 26px 30px 44px; border-radius: 18px; background: #b9c6b0; }
+.meter .digits { position: relative; border: 3px solid #a07c00; border-radius: 8px; padding: 2px 12px; color: #1c241a; font: 700 44px/1.2 ui-monospace, Menlo, Consolas, monospace; }
+
+#scanner { height: 100%; display: flex; flex-direction: column; }
+#view { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; }
+video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#status { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: 92%; padding: 8px 14px; border-radius: 10px; background: #111d; }
+.tag { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 0; padding: 0; background: none; text-align: left; }
+.tag i { display: block; border: 2px solid var(--mark); border-radius: 6px; }
+.tag b { padding: 2px 8px; border-radius: 6px; background: var(--mark); color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.demo { position: absolute; left: -3px; top: calc(100% + 5px); padding: 2px 8px; border-radius: 6px; background: var(--mark); color: var(--ink); font: 700 16px/1.45 system-ui, sans-serif; }
+#controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+</style>
+</head>
+<body>
+
+<main id="start">
+  <div class="meter" aria-hidden="true"><div class="digits">04827.3<span class="demo">04827.3</span></div></div>
+  <h1>Number Scanner</h1>
+  <p>Point your camera at a number, then tap it to copy it.</p>
+  <p id="message" role="alert" hidden></p>
+  <button id="open" class="main">Open camera</button>
+  <p class="small">Your browser will ask to use the camera. The picture stays on this device.</p>
+</main>
+
+<main id="scanner" hidden>
+  <div id="view">
+    <video id="video" playsinline muted autoplay></video>
+    <div id="tags"></div>
+    <div id="status" role="status"></div>
+  </div>
+  <div id="controls">
+    <button id="light" aria-pressed="false" hidden>Light</button>
+    <button id="freeze" class="main">Freeze</button>
+    <button id="spaces" aria-pressed="false">Keep spaces</button>
+    <button id="switch" hidden>Switch camera</button>
+  </div>
+</main>
+
+<noscript>This page needs JavaScript to read numbers.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
